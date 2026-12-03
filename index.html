@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f0e7"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Mydeen">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Mydeen — Mon quotidien spirituel</title>
+<style>
+:root{--bg:#f6f1e8;--card:#fffdf8;--ink:#403b33;--muted:#8d8578;--line:#e9e1d4;--accent:#9b896d;--done:#71806a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:520px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) 20px calc(30px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.brand-wrap{display:flex;align-items:center;gap:10px}.brand-mark{width:42px;height:42px;flex:none}.brand{font-family:"Lato",sans-serif;font-size:27px;font-weight:400;letter-spacing:5px}.sub{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.moon{width:42px;height:42px;border-radius:50%;background:#ebe2d3;display:grid;place-items:center;font-size:21px}
+h1{font-family:"Lato",sans-serif;font-size:28px;font-weight:400;margin:0 0 7px}.date{color:var(--muted);font-size:14px;margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:15px;box-shadow:0 5px 18px #5b4a3210}
+.progress-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.eyebrow{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+.percent{font-family:"Lato",sans-serif;font-size:25px}.track{height:7px;background:#eee8de;border-radius:9px;overflow:hidden}.fill{height:100%;width:0;background:var(--done);border-radius:9px;transition:width .25s}
+.prayer{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.prayer:last-child{border:0;padding-bottom:0}.prayer:first-child{padding-top:2px}
+.circle{width:42px;height:42px;border-radius:50%;background:#f1ece3;display:grid;place-items:center;color:var(--accent);font-size:18px}
+.pname{font-size:16px;font-weight:600}.arabic{font-family:"Lato",sans-serif;color:var(--muted);font-size:13px;margin-top:3px}
+.check{margin-left:auto;width:28px;height:28px;border:1.5px solid #d6cdbf;border-radius:50%;background:transparent;color:white;font-size:15px;display:grid;place-items:center;cursor:pointer}
+.check.done{background:var(--done);border-color:var(--done)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:#f5f0e7;border-radius:16px;padding:15px}.stat strong{font-family:"Lato",sans-serif;font-size:24px;font-weight:400;display:block;margin-top:5px}
+.footer{text-align:center;color:var(--muted);font-family:"Lato",sans-serif;font-style:italic;font-size:14px;padding:12px 0 4px}
+button{font:inherit} .reset{border:0;background:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;padding:10px}
+.history-title{font-family:"Lato",sans-serif;font-size:20px;margin:0 0 12px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{background:#f5f0e7;border-radius:10px;text-align:center;padding:8px 0;font-size:11px;color:var(--muted)}.day b{display:block;color:var(--ink);font-size:13px;margin-top:4px}.day.full{background:#e5eadf;color:var(--done)}
+</style></head>
+<body><main>
+<header><div class="brand-wrap">
+<svg class="brand-mark" viewBox="0 0 100 76" aria-hidden="true"><path d="M12 65 Q50 2 88 65" fill="none" stroke="#9b896d" stroke-width="1.7"/><path d="M58 12a13 13 0 1 0 15 18A15 15 0 0 1 58 12Z" fill="#9b896d"/></svg>
+<div><div class="brand">MYDEEN</div><div class="sub">Mon quotidien spirituel</div></div></div><div class="moon">☾</div></header>
+<h1>Assalāmu ʿalayki</h1><div class="date" id="today"></div>
+<section class="card"><div class="progress-head"><div class="eyebrow">Ma journée</div><div class="percent" id="percent">0%</div></div><div class="track"><div class="fill" id="fill"></div></div></section>
+<section class="card" id="prayers"></section>
+<section class="card"><div class="eyebrow" style="margin-bottom:13px">Ma régularité</div><div class="stats"><div class="stat"><span class="eyebrow">Prières aujourd'hui</span><strong id="count">0 / 5</strong></div><div class="stat"><span class="eyebrow">Cette semaine</span><strong id="week">0 / 35</strong></div></div></section>
+<section class="card"><h2 class="history-title">Les 7 derniers jours</h2><div class="days" id="days"></div></section>
+<div class="footer">« Un pas après l'autre, avec sincérité. »</div>
+<div style="text-align:center"><button class="reset" id="reset">Réinitialiser la journée</button></div>
+</main>
+<script>
+const prayers=[["Fajr","الفجر","☀"],["Dhuhr","الظهر","◉"],["Asr","العصر","◌"],["Maghrib","المغرب","☼"],["Isha","العشاء","☾"]];
+const key=d=>`mydeen-${d}`;
+const dateKey=d=>{const x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`};
+const today=dateKey(new Date());
+const read=d=>{try{return JSON.parse(localStorage.getItem(key(d)))||[false,false,false,false,false]}catch{return [false,false,false,false,false]}};
+const save=a=>localStorage.setItem(key(today),JSON.stringify(a));
+document.getElementById("today").textContent=new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
+function render(){
+ let a=read(today); const root=document.getElementById("prayers");root.innerHTML="";
+ prayers.forEach(([n,ar,ic],i)=>{const row=document.createElement("div");row.className="prayer";row.innerHTML=`<div class="circle">${ic}</div><div><div class="pname">${n}</div><div class="arabic">${ar}</div></div><button class="check ${a[i]?"done":""}" aria-label="Marquer ${n} comme accomplie">${a[i]?"✓":""}</button>`;row.querySelector("button").onclick=()=>{a[i]=!a[i];save(a);render()};root.append(row)});
+ const n=a.filter(Boolean).length;document.getElementById("count").textContent=`${n} / 5`;document.getElementById("percent").textContent=`${n*20}%`;document.getElementById("fill").style.width=`${n*20}%`;
+ let w=0;for(let j=0;j<7;j++){const d=new Date();d.setDate(d.getDate()-j);w+=read(dateKey(d)).filter(Boolean).length}document.getElementById("week").textContent=`${w} / 35`;
+ const days=document.getElementById("days");days.innerHTML="";for(let j=6;j>=0;j--){const d=new Date();d.setDate(d.getDate()-j);const k=dateKey(d),v=read(k),el=document.createElement("div");el.className="day"+(v.every(Boolean)?" full":"");el.innerHTML=`${new Intl.DateTimeFormat("fr-FR",{weekday:"short"}).format(d)}<b>${v.filter(Boolean).length}/5</b>`;days.append(el)}
+}
+document.getElementById("reset").onclick=()=>{if(confirm("Réinitialiser les 5 prières de cette journée ?")){save([false,false,false,false,false]);render()}};
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>
